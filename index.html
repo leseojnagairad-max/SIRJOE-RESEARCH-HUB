@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="theme-color" content="#0b4778">\n<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="application-name" content="Sir Joe Research Hub">
+<meta name="description" content="Sir Joe Research Hub: Grade 7–10 Research Quests, NSTF resources, comic booklet, SDG cards, and reference booklets.">
+<title>Sir Joe Research Hub – Standalone</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;font-family:Arial,Helvetica,sans-serif;background:#f4f8fc;color:#173d5b}
+body{padding:clamp(10px,2vw,24px)}
+#scienceResearchHubPanel{max-width:1500px;margin:0 auto!important}
+.ip-hub-panel{background:linear-gradient(135deg,#f7fbff,#fff 58%,#eef7ff)!important;border:2px solid #b8d9ef!important;border-radius:20px;padding:16px}
+.ip-hub-head{background:linear-gradient(120deg,#d8edff,#edf7ff 55%,#c6e4ff)!important;border:1px solid #8fc5ef!important;color:#123e63!important}
+.ip-hub-head h2{color:#123e63!important}
+.ip-hub-head p{color:#426783!important}
+.ip-hub-viewhead button{cursor:pointer}
+button{font-family:inherit}
+</style>
+
+<style id="sirJoeProgressIntegrationStyles">
+#sjpProgressLaunch{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;margin:14px 0 2px;padding:15px 18px;border:0;border-radius:14px;background:linear-gradient(110deg,#0d5688,#1686bd);color:#fff;font-weight:900;font-size:15px;letter-spacing:.2px;cursor:pointer;box-shadow:0 7px 18px #14557b26;transition:transform .2s,filter .2s}
+#sjpProgressLaunch:hover{transform:translateY(-2px);filter:brightness(1.06)}
+#sjpProgressLaunch span:first-child{font-size:23px}
+#sjpProgressModal{display:none;position:fixed;inset:0;z-index:100100;background:#071d30eF;padding:12px}
+#sjpProgressModal.open{display:flex;align-items:center;justify-content:center}
+#sjpProgressModal .sjp-progress-shell{width:min(1500px,100%);height:min(94vh,100%);background:#f4f8fc;border-radius:15px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 18px 55px #0006}
+#sjpProgressModal .sjp-progress-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 14px;background:linear-gradient(110deg,#0b4778,#1679b5);color:white;font-weight:800}
+#sjpProgressModal .sjp-progress-bar button{border:1px solid #ffffff70;border-radius:8px;padding:8px 13px;background:white;color:#104d7b;font-weight:800;cursor:pointer}
+#sjpProgressFrame{border:0;display:block;flex:1;width:100%;min-height:0;background:#f4f8fc}
+@media(max-width:600px){#sjpProgressModal{padding:3px}#sjpProgressModal .sjp-progress-shell{height:98vh;border-radius:9px}#sjpProgressModal .sjp-progress-bar{padding:8px 10px;font-size:13px}}
+</style>
+
+</head>
+<body>
+<section class="panel ip-hub-panel" id="scienceResearchHubPanel" style="margin-top:16px">
+<style>
+.ip-hub-panel{background:linear-gradient(135deg,#fff7fb,#fff 58%,#fff0f7)!important;border:2px solid #f3b4d0!important}
+.ip-hub-head{background:linear-gradient(120deg,#f8c4dc,#fce7f3 55%,#f9d8e8);border:1px solid #efb4cf;border-radius:15px;padding:17px;margin-bottom:14px;color:#71324e}
+.ip-hub-head h2{margin:0 0 5px;color:#71324e}.ip-hub-head p{margin:0;color:#80536a}
+.ip-hub-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:11px;align-items:stretch}
+.ip-hub-card{text-align:left;display:flex;flex-direction:column;align-items:flex-start;gap:7px;min-height:160px;padding:14px;border-radius:13px;border:1px solid #efc4d8;border-top:4px solid #d96b9d;background:#fff;box-shadow:0 4px 13px #8e3e6510;color:#63334b}
+.ip-hub-card:hover{transform:translateY(-2px);box-shadow:0 8px 20px #8e3e6520}.ip-hub-card b{font-size:15px}.ip-hub-card small{color:#795b6b;line-height:1.4;flex:1}.ip-hub-emoji{font-size:25px}.ip-hub-open{font-size:12px;font-weight:800;color:#b43d75}
+.ip-hub-card.g7{border-top-color:#8062dc}.ip-hub-card.g8{border-top-color:#4286c8}.ip-hub-card.g9{border-top-color:#35a77b}.ip-hub-card.g10{border-top-color:#d95b62}.ip-hub-card.nstf{border-top-color:#d69e00}.ip-hub-card.comic{border-top-color:#287eb2}.ip-hub-card.sdg{border-top-color:#d94686}
+@media(max-width:1100px){.ip-hub-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:700px){.ip-hub-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:440px){.ip-hub-grid{grid-template-columns:1fr}}
+.ip-hub-docs{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px;margin-top:14px}.ip-hub-doc{border:1px solid #efc4d8;border-radius:12px;background:#fff;padding:13px;display:flex;flex-direction:column;gap:7px}.ip-hub-doc button{background:#b83f79;color:white;border:0;border-radius:8px;padding:9px;font-weight:800}
+#ipHubViewer{display:none;position:fixed;inset:0;z-index:100000;background:#21101bdc;padding:12px}#ipHubViewer .ip-hub-viewbox{height:100%;background:#fff;border-radius:14px;overflow:hidden;display:flex;flex-direction:column}#ipHubViewer .ip-hub-viewhead{padding:9px 12px;background:#fce7f3;display:flex;justify-content:space-between;align-items:center;gap:8px;color:#71324e}#ipHubFrame{width:100%;height:100%;border:0;flex:1}#ipHubViewer button{border:0;border-radius:8px;padding:9px 12px;background:#b83f79;color:white;font-weight:800}
+@media(max-width:600px){.ip-hub-grid{grid-template-columns:1fr 1fr}.ip-hub-card{min-height:175px;padding:10px}#ipHubViewer{padding:4px}}
+
+/* SIR JOE RESEARCH HUB — BLUE THEME */
+.ip-hub-head{background:linear-gradient(120deg,#d8edff,#edf7ff 55%,#c6e4ff)!important;border:1px solid #8fc5ef!important;color:#123e63!important}
+.ip-hub-head h2{color:#0b4778!important}.ip-hub-head p{color:#315f82!important}
+.ip-hub-card{border-color:#a9cce8!important;box-shadow:0 5px 16px #164b7418!important}
+.ip-hub-card:hover{border-color:#368bc7!important;box-shadow:0 8px 22px #164b7428!important}
+.ip-hub-card.sdg{border-top-color:#258fc4!important}
+.ip-hub-doc{border-color:#b8d6ed!important;background:linear-gradient(145deg,#fff,#f3f9ff)!important}
+.ip-hub-doc button{background:#176da8!important;color:#fff!important}
+#ipHubViewer .ip-hub-viewhead{background:#e5f3ff!important;color:#123e63!important}
+#ipHubViewer button{background:#176da8!important}
+.ip-hub-book{display:grid;grid-template-columns:minmax(130px,190px) 1fr;gap:18px;align-items:center;margin:16px 0;padding:16px;border:1px solid #9bc8e8;border-radius:16px;background:linear-gradient(120deg,#e7f4ff,#f8fcff);box-shadow:0 8px 24px #174b7418}
+.ip-hub-bookcover{position:relative;min-height:245px;border-radius:7px 13px 13px 7px;overflow:hidden;background:#0d4777;box-shadow:7px 8px 15px #143b5c45;border-left:8px solid #07345b;display:flex;flex-direction:column;justify-content:flex-end;color:white;padding:12px;background-size:cover;background-position:center}
+.ip-hub-bookcover:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#062b4c15 10%,#062b4cdd 100%)}
+.ip-hub-bookcover>*{position:relative;z-index:1}.ip-hub-bookcover b{font-size:17px;line-height:1.15;text-shadow:0 2px 5px #001b33}
+.ip-hub-bookcover small{margin-top:7px;font-weight:700;color:#dff1ff}
+.ip-hub-bookinfo h3{margin:0 0 7px;color:#104d7b;font-size:20px}.ip-hub-bookinfo p{color:#355c79;line-height:1.5;margin:0 0 12px}
+.ip-hub-bookinfo button{border:0;border-radius:9px;padding:11px 15px;background:#176da8;color:white;font-weight:800;cursor:pointer}
+
+
+.ip-hub-private-note{font-size:11px;color:#52718b;font-weight:700}
+#ipHubBookletViewer{display:none;position:fixed;inset:0;z-index:100020;background:#061d32ed;padding:12px}
+#ipHubBookletViewer.open{display:flex}
+#ipHubBookletViewer .booklet-shell{width:100%;height:100%;display:flex;flex-direction:column;background:#eaf4fc;border-radius:14px;overflow:hidden;box-shadow:0 12px 40px #0007}
+#ipHubBookletViewer .booklet-toolbar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:10px 14px;background:linear-gradient(100deg,#0b4778,#1679b5);color:#fff}
+#ipHubBookletViewer .booklet-controls{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+#ipHubBookletViewer .booklet-controls button{border:1px solid #ffffff70;border-radius:8px;padding:8px 11px;background:#fff;color:#104d7b;font-weight:800;cursor:pointer}
+#ipHubBookletViewer .booklet-controls button:disabled{opacity:.42;cursor:not-allowed}
+#ipHubBookletViewer .booklet-stage{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;overflow:auto;padding:18px;background:radial-gradient(ellipse at center,#c6dced,#9dbbd2)}
+#ipHubBookletViewer .booklet-spread{width:min(100%,1500px);height:100%;flex:0 0 auto;transform-origin:center center;display:grid;grid-template-columns:1fr 1fr;gap:0;perspective:1800px;filter:drop-shadow(0 12px 18px #183b5845);transition:transform .28s ease,opacity .28s ease}
+#ipHubBookletViewer .booklet-spread.turning{transform:rotateY(-5deg) scale(.985);opacity:.78}
+#ipHubBookletViewer .booklet-page{min-width:0;min-height:0;display:flex;align-items:center;justify-content:center;background:#fff;overflow:hidden;border:1px solid #d6e0e8}
+#ipHubBookletViewer .booklet-page.left{border-radius:7px 0 0 7px;box-shadow:inset -10px 0 16px -16px #233b4f}
+#ipHubBookletViewer .booklet-page.right{border-radius:0 7px 7px 0;box-shadow:inset 10px 0 16px -16px #233b4f}
+#ipHubBookletViewer .booklet-page img{display:block;width:100%;height:100%;object-fit:contain;user-select:none;-webkit-user-drag:none}
+#ipHubBookletViewer .booklet-page.empty{background:linear-gradient(90deg,#edf3f8,#fff)}
+#ipHubBookletViewer .booklet-foot{padding:7px 14px;text-align:center;color:#355c79;background:#eaf4fc;font-size:12px}
+@media(max-width:700px){#ipHubBookletViewer{padding:4px}#ipHubBookletViewer .booklet-stage{padding:8px}#ipHubBookletViewer .booklet-spread{grid-template-columns:1fr;max-width:560px}#ipHubBookletViewer .booklet-page.left{display:none}#ipHubBookletViewer .booklet-page.right{border-radius:7px}#ipHubBookletViewer .booklet-toolbar{padding:8px}#ipHubBookletViewer .booklet-controls button{padding:7px 8px;font-size:12px}}
+
+
+
+/* ===== ENHANCED RESEARCH HUB CARDS — DECORATIVE, RESPONSIVE, CLICK-SAFE ===== */
+#scienceResearchHubPanel .ip-hub-grid{gap:16px;align-items:stretch}
+#scienceResearchHubPanel .ip-hub-card{
+  --card-accent:#3288c2;--card-soft:#eaf5ff;
+  position:relative;isolation:isolate;overflow:hidden;min-height:218px;padding:21px 19px 17px;
+  gap:11px;border:1px solid color-mix(in srgb,var(--card-accent) 28%,#fff)!important;
+  border-top:5px solid var(--card-accent)!important;border-radius:21px!important;
+  background:linear-gradient(145deg,#fff 0%,var(--card-soft) 100%)!important;
+  box-shadow:0 8px 22px rgba(22,70,108,.09),inset 0 1px 0 rgba(255,255,255,.9)!important;
+  color:#193b57!important;transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease;
+}
+#scienceResearchHubPanel .ip-hub-card:before{
+  content:"";position:absolute;z-index:-1;width:155px;height:155px;right:-48px;top:-55px;border-radius:50%;
+  background:radial-gradient(circle,var(--card-accent) 0%,var(--card-accent) 5%,transparent 68%);opacity:.13;pointer-events:none
+}
+#scienceResearchHubPanel .ip-hub-card:after{
+  content:"";position:absolute;z-index:-1;right:17px;bottom:15px;width:55px;height:5px;border-radius:8px;
+  background:var(--card-accent);opacity:.22;pointer-events:none
+}
+#scienceResearchHubPanel .ip-hub-card:hover,#scienceResearchHubPanel .ip-hub-card:focus-visible{
+  transform:translateY(-5px);border-color:var(--card-accent)!important;
+  box-shadow:0 15px 30px rgba(22,70,108,.16)!important;outline:3px solid color-mix(in srgb,var(--card-accent) 22%,transparent);outline-offset:2px
+}
+#scienceResearchHubPanel .ip-hub-card:focus-visible{outline-offset:3px}
+#scienceResearchHubPanel .ip-hub-emoji{
+  display:grid;place-items:center;width:56px;height:56px;flex:0 0 56px;border-radius:17px;
+  background:linear-gradient(145deg,#fff,color-mix(in srgb,var(--card-soft) 82%,white));
+  border:1px solid color-mix(in srgb,var(--card-accent) 24%,white);
+  box-shadow:0 5px 13px color-mix(in srgb,var(--card-accent) 16%,transparent);
+  font-size:30px;margin-bottom:2px
+}
+#scienceResearchHubPanel .ip-hub-card b{font-size:17px;line-height:1.28;font-weight:850;letter-spacing:.1px;color:#173d5b!important;max-width:95%}
+#scienceResearchHubPanel .ip-hub-card small{font-size:13.5px;line-height:1.5;color:#526b80!important;max-width:97%;flex:1}
+#scienceResearchHubPanel .ip-hub-open{
+  display:inline-flex;align-items:center;gap:7px;margin-top:5px;padding:8px 12px;border-radius:999px;
+  color:#fff!important;background:var(--card-accent);font-size:12px;font-weight:850;letter-spacing:.1px;
+  box-shadow:0 4px 10px color-mix(in srgb,var(--card-accent) 23%,transparent);transition:filter .2s ease,transform .2s ease
+}
+#scienceResearchHubPanel .ip-hub-card:hover .ip-hub-open{filter:brightness(.94);transform:translateX(2px)}
+#scienceResearchHubPanel .ip-hub-card.g7{--card-accent:#7956c8;--card-soft:#f2edff}
+#scienceResearchHubPanel .ip-hub-card.g8{--card-accent:#2685bd;--card-soft:#eaf6ff}
+#scienceResearchHubPanel .ip-hub-card.g9{--card-accent:#24966f;--card-soft:#e9f8f1}
+#scienceResearchHubPanel .ip-hub-card.g10{--card-accent:#d65362;--card-soft:#fff0f1}
+#scienceResearchHubPanel .ip-hub-card.nstf{--card-accent:#c18a18;--card-soft:#fff7df}
+#scienceResearchHubPanel .ip-hub-card.comic{--card-accent:#287eb2;--card-soft:#eaf5ff}
+#scienceResearchHubPanel .ip-hub-card.sdg{--card-accent:#188eae;--card-soft:#e7f8fb}
+@media(max-width:700px){#scienceResearchHubPanel .ip-hub-card{min-height:205px;padding:16px 14px;border-radius:17px!important}#scienceResearchHubPanel .ip-hub-card b{font-size:15px}#scienceResearchHubPanel .ip-hub-card small{font-size:12.5px}#scienceResearchHubPanel .ip-hub-emoji{width:49px;height:49px;flex-basis:49px;font-size:27px}}
+@media(prefers-reduced-motion:reduce){#scienceResearchHubPanel .ip-hub-card,#scienceResearchHubPanel .ip-hub-open{transition:none}}
+
+</style>
+<div class="ip-hub-head"><h2>📘 Sir Joe Research Hub</h2><p>Integrated learning spaces, interactive SDG cards, and official reference booklets. Blue theme · Offline HTML edition.</p></div>
+<button id="sjpProgressLaunch" type="button" onclick="sjpOpenProgressPortal()">
+  <span>📈</span><span>MY LEARNING PROGRESS</span><span>→</span>
+</button>
+
+<div class="ip-hub-grid"><button class="ip-hub-card g7" onclick="ipHubOpen('g7')"><span class="ip-hub-emoji">🌱</span><b>Grade 7 Research Quest</b><small>Inquiry, science concepts, research skills, and SIP foundations.</small><span class="ip-hub-open">Open learning space →</span></button><button class="ip-hub-card g8" onclick="ipHubOpen('g8')"><span class="ip-hub-emoji">🔬</span><b>Grade 8 Research Quest</b><small>Research foundations, methods, and guided investigations.</small><span class="ip-hub-open">Open learning space →</span></button><button class="ip-hub-card g9" onclick="ipHubOpen('g9')"><span class="ip-hub-emoji">🧪</span><b>Grade 9 Research Quest</b><small>Research gaps, literature review, concept paper, and project planning.</small><span class="ip-hub-open">Open learning space →</span></button><button class="ip-hub-card g10" onclick="ipHubOpen('g10')"><span class="ip-hub-emoji">🚀</span><b>Grade 10 Research Quest</b><small>SIP implementation, data analysis, manuscript, and dissemination.</small><span class="ip-hub-open">Open learning space →</span></button><button class="ip-hub-card nstf" onclick="ipHubOpen('nstf')"><span class="ip-hub-emoji">🏆</span><b>NSTF Research Quest</b><small>TUKLAS categories, SRC, ethics, manuscript, display, and judging.</small><span class="ip-hub-open">Open learning space →</span></button><button class="ip-hub-card comic" onclick="ipHubOpenComic()"><span class="ip-hub-emoji">📘</span><b>Sir Joe Research Comic Booklet</b><small>Read the illustrated research comic in the built-in booklet viewer.</small><span class="ip-hub-open">Open comic booklet →</span></button><button class="ip-hub-card sdg" onclick="ipHubOpen('sdg')"><span class="ip-hub-emoji">🌍</span><b>Interactive SDG Card Shuffle</b><small>Flip each goal to explore its purpose and key targets.</small><span class="ip-hub-open">Shuffle and explore →</span></button></div>
+<div aria-label="Official reference booklets" class="ip-hub-docs">
+<div class="ip-hub-doc"><b>📚 Research–Science Investigatory Project (SIP) Curriculum Guide</b><small>June 2026 · Grades 7–10 · 14-page digital booklet with curriculum content, standards, competencies, performance standards, and suggested tasks.</small><button onclick="ipHubOpenDoc('curriculum')">📖 Read Curriculum Booklet</button><span class="ip-hub-private-note">Embedded offline booklet · Opens inside the hub</span></div>
+<div class="ip-hub-doc"><b>🏅 School, Division, Regional, and National Science and Technology Fair Handbook</b><small>DepEd · First Edition · May 2023 · 56-page digital booklet covering TUKLAS, research categories, ethics, paper formats, and display guidelines.</small><button onclick="ipHubOpenDoc('nstfdoc')">📖 Read NSTF Handbook</button><span class="ip-hub-private-note">Embedded offline booklet · Opens inside the hub</span></div>
+</div>
+<div aria-label="Reference booklet reader" aria-modal="true" id="ipHubBookletViewer" role="dialog">
+<div class="booklet-shell">
+<div class="booklet-toolbar"><strong id="ipHubBookletTitle">📖 Reference Booklet</strong>
+<div class="booklet-controls"><span aria-live="polite" id="ipHubBookletPageCount">Page 1</span><button aria-label="Zoom out" onclick="ipHubBookletZoom(-0.15)" type="button">−</button><button aria-label="Zoom in" onclick="ipHubBookletZoom(0.15)" type="button">＋</button><button onclick="ipHubBookletZoom(0,true)" type="button">Fit</button><button id="ipHubBookletPrev" onclick="ipHubBookletTurn(-1)" type="button">← Previous</button><button id="ipHubBookletNext" onclick="ipHubBookletTurn(1)" type="button">Next →</button><button onclick="ipHubBookletClose()" type="button">✕ Close</button></div>
+</div>
+<div class="booklet-stage"><div class="booklet-spread" id="ipHubBookletSpread"><div class="booklet-page left" id="ipHubBookletLeft"></div><div class="booklet-page right" id="ipHubBookletRight"></div></div></div>
+<div class="booklet-foot" id="ipHubBookletFoot">Offline booklet reader · Use Previous / Next, the keyboard arrow keys, or the zoom controls to explore all pages.</div>
+</div>
+</div>
+<div id="ipHubViewer"><div class="ip-hub-viewbox"><div class="ip-hub-viewhead"><b id="ipHubViewerTitle">Learning Space</b><button onclick="ipHubClose()">✕ Back to Hub</button></div><iframe id="ipHubFrame" title="FEBIHS Science and Research learning space"></iframe></div></div>
+
+<script>
+const IP_HUB_APPS={g7:"apps/g7.html",g8:"apps/g8.html",g9:"apps/g9.html",g10:"apps/g10.html",nstf:"apps/nstf.html",sdg:"apps/sdg.html"};
+function ipHubOpen(k){const titles={g7:'Grade 7 Research Quest',g8:'Grade 8 Research Quest',g9:'Grade 9 Research Quest',g10:'Grade 10 Research Quest',nstf:'NSTF Research Quest',sdg:'Interactive SDG Card Shuffle'};const path=IP_HUB_APPS[k];if(!path){alert('Learning space not found.');return;}document.getElementById('ipHubViewerTitle').textContent=titles[k]||'Learning Space';const frame=document.getElementById('ipHubFrame');frame.src='about:blank';document.getElementById('ipHubViewer').style.display='block';document.body.style.overflow='hidden';requestAnimationFrame(()=>{frame.src=path;});}
+function ipHubClose(){const f=document.getElementById('ipHubFrame');f.src='about:blank';document.getElementById('ipHubViewer').style.display='none';document.body.style.overflow=''}
+let ipHubBookletKey='curriculum',ipHubBookletSpread=0,ipHubBookletZoomLevel=1;
+function ipHubBookletZoom(delta,fit=false){ipHubBookletZoomLevel=fit?1:Math.max(0.65,Math.min(2.5,ipHubBookletZoomLevel+delta));const stage=document.querySelector('#ipHubBookletViewer .booklet-stage'),spread=document.getElementById('ipHubBookletSpread');if(!stage||!spread)return;spread.style.zoom=String(ipHubBookletZoomLevel);stage.style.justifyContent=ipHubBookletZoomLevel>1?'flex-start':'center';stage.style.alignItems=ipHubBookletZoomLevel>1?'flex-start':'center';}
+const IP_HUB_BOOKLETS={comic:["assets/booklet_page_001.jpg","assets/booklet_page_002.jpg","assets/booklet_page_003.jpg","assets/booklet_page_004.jpg","assets/booklet_page_005.jpg","assets/booklet_page_006.jpg","assets/booklet_page_007.jpg","assets/booklet_page_008.jpg","assets/booklet_page_009.jpg","assets/booklet_page_010.jpg","assets/booklet_page_011.jpg","assets/booklet_page_012.jpg","assets/booklet_page_013.jpg","assets/booklet_page_014.jpg","assets/booklet_page_015.jpg","assets/booklet_page_016.jpg","assets/booklet_page_017.jpg","assets/booklet_page_018.jpg","assets/booklet_page_019.jpg","assets/booklet_page_020.jpg","assets/booklet_page_021.jpg","assets/booklet_page_022.jpg","assets/booklet_page_023.jpg","assets/booklet_page_024.jpg","assets/booklet_page_025.jpg","assets/booklet_page_026.jpg","assets/booklet_page_027.jpg","assets/booklet_page_028.jpg","assets/booklet_page_029.jpg","assets/booklet_page_030.jpg","assets/booklet_page_031.jpg","assets/booklet_page_032.jpg","assets/booklet_page_033.jpg","assets/booklet_page_034.jpg","assets/booklet_page_035.jpg","assets/booklet_page_036.jpg","assets/booklet_page_037.jpg","assets/booklet_page_038.jpg","assets/booklet_page_039.jpg","assets/booklet_page_040.jpg","assets/booklet_page_041.jpg","assets/booklet_page_042.jpg","assets/booklet_page_043.jpg","assets/booklet_page_044.jpg","assets/booklet_page_045.jpg","assets/booklet_page_046.jpg","assets/booklet_page_047.jpg","assets/booklet_page_048.jpg","assets/booklet_page_049.jpg","assets/booklet_page_050.jpg","assets/booklet_page_051.jpg","assets/booklet_page_052.jpg","assets/booklet_page_053.jpg","assets/booklet_page_054.jpg","assets/booklet_page_055.jpg","assets/booklet_page_056.jpg","assets/booklet_page_057.jpg","assets/booklet_page_058.jpg","assets/booklet_page_059.jpg","assets/booklet_page_060.jpg","assets/booklet_page_061.jpg","assets/booklet_page_062.jpg","assets/booklet_page_063.jpg","assets/booklet_page_064.jpg","assets/booklet_page_065.jpg","assets/booklet_page_066.jpg","assets/booklet_page_067.jpg","assets/booklet_page_068.jpg","assets/booklet_page_069.jpg","assets/booklet_page_070.jpg","assets/booklet_page_071.jpg","assets/booklet_page_072.jpg","assets/booklet_page_073.jpg","assets/booklet_page_074.jpg","assets/booklet_page_075.jpg","assets/booklet_page_076.jpg","assets/booklet_page_077.jpg","assets/booklet_page_078.jpg","assets/booklet_page_079.jpg","assets/booklet_page_080.jpg","assets/booklet_page_081.jpg","assets/booklet_page_082.jpg","assets/booklet_page_083.jpg"],
+"curriculum":["assets/booklet_page_084.jpg","assets/booklet_page_085.jpg","assets/booklet_page_086.jpg","assets/booklet_page_087.jpg","assets/booklet_page_088.jpg","assets/booklet_page_089.jpg","assets/booklet_page_090.jpg","assets/booklet_page_091.jpg","assets/booklet_page_092.jpg","assets/booklet_page_093.jpg","assets/booklet_page_094.jpg","assets/booklet_page_095.jpg","assets/booklet_page_096.jpg","assets/booklet_page_097.jpg"],
+"nstfdoc":["assets/booklet_page_098.jpg","assets/booklet_page_099.jpg","assets/booklet_page_100.jpg","assets/booklet_page_101.jpg","assets/booklet_page_102.jpg","assets/booklet_page_103.jpg","assets/booklet_page_104.jpg","assets/booklet_page_105.jpg","assets/booklet_page_106.jpg","assets/booklet_page_107.jpg","assets/booklet_page_108.jpg","assets/booklet_page_109.jpg","assets/booklet_page_110.jpg","assets/booklet_page_111.jpg","assets/booklet_page_112.jpg","assets/booklet_page_113.jpg","assets/booklet_page_114.jpg","assets/booklet_page_115.jpg","assets/booklet_page_116.jpg","assets/booklet_page_117.jpg","assets/booklet_page_118.jpg","assets/booklet_page_119.jpg","assets/booklet_page_120.jpg","assets/booklet_page_121.jpg","assets/booklet_page_122.jpg","assets/booklet_page_123.jpg","assets/booklet_page_124.jpg","assets/booklet_page_125.jpg","assets/booklet_page_126.jpg","assets/booklet_page_127.jpg","assets/booklet_page_128.jpg","assets/booklet_page_129.jpg","assets/booklet_page_130.jpg","assets/booklet_page_131.jpg","assets/booklet_page_132.jpg","assets/booklet_page_133.jpg","assets/booklet_page_134.jpg","assets/booklet_page_135.jpg","assets/booklet_page_136.jpg","assets/booklet_page_137.jpg","assets/booklet_page_138.jpg","assets/booklet_page_139.jpg","assets/booklet_page_140.jpg","assets/booklet_page_141.jpg","assets/booklet_page_142.jpg","assets/booklet_page_143.jpg","assets/booklet_page_144.jpg","assets/booklet_page_145.jpg","assets/booklet_page_146.jpg","assets/booklet_page_147.jpg","assets/booklet_page_148.jpg","assets/booklet_page_149.jpg","assets/booklet_page_150.jpg","assets/booklet_page_151.jpg","assets/booklet_page_152.jpg","assets/booklet_page_153.jpg"]};
+function ipHubOpenComic(){ipHubOpenDoc('comic');}
+function ipHubOpenDoc(k){const pages=IP_HUB_BOOKLETS[k];if(!Array.isArray(pages)||pages.length===0){alert('This booklet is not included in this offline edition.');return;}ipHubBookletKey=k;ipHubBookletSpread=0;ipHubBookletZoomLevel=1;ipHubBookletZoom(0,true);const title=k==='curriculum'?'📚 Research–SIP Curriculum Guide · June 2026':k==='nstfdoc'?'🏅 NSTF Handbook · May 2023':'📘 Sir Joe Research Comic Book · 83 Pages';document.getElementById('ipHubBookletTitle').textContent=title;document.getElementById('ipHubBookletFoot').textContent='Offline booklet reader · '+pages.length+' pages · Use Previous / Next, keyboard arrow keys, or zoom controls.';ipHubBookletRender();const v=document.getElementById('ipHubBookletViewer');v.classList.add('open');document.body.style.overflow='hidden';}
+function ipHubBookletRender(){const pages=IP_HUB_BOOKLETS[ipHubBookletKey]||[],n=pages.length;let leftIndex=-1,rightIndex=-1;if(ipHubBookletSpread===0){rightIndex=0}else{leftIndex=1+(ipHubBookletSpread-1)*2;rightIndex=leftIndex+1;if(leftIndex>=n)leftIndex=-1;if(rightIndex>=n)rightIndex=-1;}
+ const left=document.getElementById('ipHubBookletLeft'),right=document.getElementById('ipHubBookletRight');
+ function setPage(el,index){el.innerHTML='';el.classList.toggle('empty',index<0);if(index>=0){const img=document.createElement('img');img.src=pages[index];img.alt='Page '+(index+1);img.draggable=false;img.addEventListener('contextmenu',e=>e.preventDefault());img.addEventListener('error',()=>{el.textContent='Page '+(index+1)+' could not be loaded. Reopen the standalone HTML file.';el.classList.add('empty')},{once:true});el.appendChild(img)}}
+ setPage(left,leftIndex);setPage(right,rightIndex);
+ const first=leftIndex>=0?leftIndex+1:(rightIndex>=0?rightIndex+1:1),last=rightIndex>=0?rightIndex+1:first;
+ document.getElementById('ipHubBookletPageCount').textContent=first===last?`Page ${first} of ${n}`:`Pages ${first}–${last} of ${n}`;
+ document.getElementById('ipHubBookletPrev').disabled=ipHubBookletSpread===0;
+ document.getElementById('ipHubBookletNext').disabled=rightIndex<0||rightIndex===n-1;
+}
+function ipHubBookletTurn(dir){const pages=IP_HUB_BOOKLETS[ipHubBookletKey]||[],max=Math.ceil((pages.length-1)/2);const next=Math.max(0,Math.min(max,ipHubBookletSpread+dir));if(next===ipHubBookletSpread)return;const spread=document.getElementById('ipHubBookletSpread');spread.classList.add('turning');ipHubBookletSpread=next;setTimeout(()=>{ipHubBookletRender();spread.classList.remove('turning')},150)}
+function ipHubBookletClose(){const v=document.getElementById('ipHubBookletViewer');v.classList.remove('open');document.body.style.overflow=''}
+document.addEventListener('keydown',e=>{const v=document.getElementById('ipHubBookletViewer');if(!v||!v.classList.contains('open'))return;if(e.key==='Escape'){ipHubBookletClose();return;}if(e.target&&e.target.closest&&e.target.closest('input,textarea,select,[contenteditable="true"]'))return;if(e.key==='ArrowRight'){e.preventDefault();ipHubBookletTurn(1);}if(e.key==='ArrowLeft'){e.preventDefault();ipHubBookletTurn(-1);}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.getElementById('ipHubViewer').style.display==='block')ipHubClose()});
+</script>
+
+<div id="sjpProgressModal" role="dialog" aria-modal="true" aria-label="My Learning Progress">
+ <div class="sjp-progress-shell">
+  <div class="sjp-progress-bar">
+   <span>📈 Sir Joe Research Hub · My Learning Progress</span>
+   <button type="button" onclick="sjpCloseProgressPortal()">✕ Close</button>
+  </div>
+  <iframe id="sjpProgressFrame" title="Learning Progress Portal" allow="clipboard-read; clipboard-write"></iframe>
+ </div>
+</div>
+<script>
+/*
+ * INTEGRATION SETUP:
+ * After deploying the Google Apps Script project as a Web App,
+ * paste its /exec URL below. Keep the quotation marks.
+ */
+const SIR_JOE_PROGRESS_WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbwU2Cvp5wn5B-ZWxT5d_dWJEyBqOpruKwlntkC1aBIoKNq4GjMvtU4xa3OrIl1rQjLX/exec';
+
+function sjpOpenProgressPortal(){
+  const url = String(SIR_JOE_PROGRESS_WEB_APP_URL || '').trim();
+  if(!url || url.indexOf('PASTE_YOUR_') === 0){
+    alert('The Learning Progress Portal is not connected yet. Please paste your deployed Google Apps Script Web App URL into SIR_JOE_PROGRESS_WEB_APP_URL in this HTML file.');
+    return;
+  }
+  const frame = document.getElementById('sjpProgressFrame');
+  if(frame.getAttribute('data-loaded-url') !== url){
+    frame.src = url;
+    frame.setAttribute('data-loaded-url',url);
+  }
+  document.getElementById('sjpProgressModal').classList.add('open');
+  document.body.style.overflow='hidden';
+}
+function sjpCloseProgressPortal(){
+  document.getElementById('sjpProgressModal').classList.remove('open');
+  document.body.style.overflow='';
+}
+document.addEventListener('keydown',function(e){
+  if(e.key==='Escape'){
+    const modal=document.getElementById('sjpProgressModal');
+    if(modal && modal.classList.contains('open')) sjpCloseProgressPortal();
+  }
+});
+</script>
+
+</body>
+</html>
