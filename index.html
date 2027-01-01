@@ -146,6 +146,40 @@ const IP_HUB_APPS={g7:"PCFkb2N0eXBlIGh0bWw+PGh0bWwgbGFuZz0iZW4iPjxoZWFkPjxtZXRhI
 };
 function ipHubDecode(s){const bin=atob(s),bytes=Uint8Array.from(bin,c=>c.charCodeAt(0));return new TextDecoder().decode(bytes)}
 function ipHubOpen(k){const titles={g7:'Grade 7 Research Quest',g8:'Grade 8 Research Quest',g9:'Grade 9 Research Quest',g10:'Grade 10 Research Quest',nstf:'NSTF Research Quest',sdg:'Interactive SDG Card Shuffle'};document.getElementById('ipHubViewerTitle').textContent=titles[k]||'Learning Space';document.getElementById('ipHubFrame').srcdoc=ipHubDecode(IP_HUB_APPS[k]);document.getElementById('ipHubViewer').style.display='block';document.body.style.overflow='hidden'}
+
+// Cross-frame bridge: the Apps Script student portal embeds this Hub, and this
+// Hub embeds each grade/NSTF learning app in #ipHubFrame.
+(function installSirJoeHubPortalBridge(){
+ const frame=document.getElementById('ipHubFrame');
+ if(!frame || window.__sjhPortalBridgeInstalled) return;
+ window.__sjhPortalBridgeInstalled=true;
+
+ window.addEventListener('message',function(ev){
+  const d=ev.data;
+  if(!d || typeof d!=='object') return;
+
+  // Events emitted by a nested learning app must be relayed to the Apps Script portal.
+  if(frame.contentWindow && ev.source===frame.contentWindow){
+   if(['SJH_LEARNING_PROGRESS','SJH_ACTIVITY_COMPLETE','SJH_REFLECTION_SUBMIT'].includes(d.type)){
+    try{window.parent.postMessage(d,'*');}catch(err){console.error('Could not relay Hub event to student portal:',err);}
+   }
+   return;
+  }
+
+  // Commands emitted by the Apps Script portal open the correct embedded learning app
+  // and then forward the selected topic/game to that app after its document loads.
+  if(ev.source===window.parent && d.type==='SJH_OPEN_ACTIVITY' && d.activity){
+   const app=String(d.activity.app||'').toLowerCase();
+   if(!['g7','g8','g9','g10','nstf'].includes(app)) return;
+   frame.onload=function(){
+    frame.onload=null;
+    try{frame.contentWindow.postMessage(d,'*');}
+    catch(err){console.error('Could not launch selected Research Quest activity:',err);}
+   };
+   ipHubOpen(app);
+  }
+ });
+})();
 function ipHubClose(){const f=document.getElementById('ipHubFrame');f.src='about:blank';document.getElementById('ipHubViewer').style.display='none';document.body.style.overflow=''}
 let ipHubBookletKey='curriculum',ipHubBookletSpread=0,ipHubBookletZoomLevel=1;
 function ipHubBookletZoom(delta,fit=false){ipHubBookletZoomLevel=fit?1:Math.max(0.65,Math.min(2.5,ipHubBookletZoomLevel+delta));const stage=document.querySelector('#ipHubBookletViewer .booklet-stage'),spread=document.getElementById('ipHubBookletSpread');if(!stage||!spread)return;spread.style.zoom=String(ipHubBookletZoomLevel);stage.style.justifyContent=ipHubBookletZoomLevel>1?'flex-start':'center';stage.style.alignItems=ipHubBookletZoomLevel>1?'flex-start':'center';}
